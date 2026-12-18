@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A7kili - foldable story booklets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="noprint">
+  <h1>A7kili <span lang="ar" dir="rtl">أحكيلي</span></h1>
+  <p>Make a short illustrated story and print it as an 8-page booklet from <b>one A4 sheet</b>. Free, works offline.</p>
+</header>
+
+<main class="noprint">
+  <section class="panel-form">
+    <h2>1. Choose</h2>
+    <label>Language
+      <select id="lang"><option value="ar">العربية</option><option value="fr">Français</option></select>
+    </label>
+    <label>Topic
+      <select id="topic">
+        <option value="honesty">Honesty</option>
+        <option value="sharing">Sharing</option>
+        <option value="nature">Protecting nature</option>
+      </select>
+    </label>
+    <label>Child's first name
+      <input id="name" value="" placeholder="e.g. Amine / أمين">
+    </label>
+    <label>The child is
+      <select id="gender"><option value="m">a boy</option><option value="f">a girl</option></select>
+    </label>
+    <label>Age group
+      <select id="age"><option value="big">5-7 (large text)</option><option value="mid" selected>8-10</option><option value="small">11-12 (more text)</option></select>
+    </label>
+    <button id="gen">Create story</button>
+
+    <h2>2. Edit</h2>
+    <p class="hint">8 blocks separated by a blank line: title, 6 story pages, final message. Put an emoji alone on the first line of a block to use it as the picture.</p>
+    <textarea id="text" rows="18"></textarea>
+
+    <h2>3. Make it yours</h2>
+    <label>Publisher name
+      <input id="pub" placeholder="e.g. Sammani's Cultural Hub">
+    </label>
+    <label>Logo (optional)
+      <input id="logo" type="file" accept="image/*">
+    </label>
+
+    <h2>4. Print</h2>
+    <button id="print">Print / Save as PDF</button>
+    <ol class="hint">
+      <li>In the print window choose <b>A4</b>, <b>Landscape</b>, margins <b>None</b>, and turn on <b>Background graphics</b>.</li>
+      <li>Print on one side of the sheet.</li>
+      <li>Fold in half lengthwise, then again, then again (hamburger fold) so the cover is on the outside.</li>
+      <li>Unfold once. Cut only along the solid line in the middle of the sheet. Refold and fan out the pages.</li>
+    </ol>
+  </section>
+  <section><h2>Preview</h2><div id="preview-note" class="hint">Top row is upside down on purpose, so the pages are right way up after folding.</div></section>
+</main>
+
+<div id="sheet" class="sheet"></div>
+<script src="app.js"></script>
+</body>
+</html>

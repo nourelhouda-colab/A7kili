@@ -10,13 +10,16 @@ foldable booklet that prints on a normal A4 printer.
 
 ## MVP scope (v0.1)
 1. Pick language (Arabic, French, English first), age group, topic.
-2. Generate story text (pluggable AI provider, user-supplied API key).
+2. Built-in stories (honesty, sharing, nature) in Arabic and French, fully editable.
 3. Add pictures (upload or colouring-page generator).
 4. Export 8-page one-sheet foldable PDF with the creator's logo.
 5. Works offline after install (PWA).
 
+## Try it
+Open `docs/index.html` in any browser, or use the GitHub Pages link once enabled (Settings > Pages > Branch `main`, folder `/docs`).
+
 ## Stack
-Plain HTML/JS PWA (no backend), jsPDF for export. Deploy free on GitHub Pages.
+Plain HTML/CSS/JS (no backend, no dependencies). PDF via the browser print dialog (A4 landscape). Deploy free on GitHub Pages.
 
 ## Roadmap
 See docs/ROADMAP.md.

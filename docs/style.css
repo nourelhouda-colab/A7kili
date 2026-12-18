@@ -1,0 +1,37 @@
+:root{--wine:#80203e;--gold:#c49646;--cream:#fcf6f0;--ink:#3b2a2e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--cream);color:var(--ink)}
+header{padding:20px 16px 4px;max-width:900px;margin:auto}
+h1{color:var(--wine);margin:0 0 4px}
+main{max-width:900px;margin:auto;padding:0 16px 16px}
+h2{color:var(--wine);margin:20px 0 6px;font-size:1.1rem}
+label{display:block;margin:10px 0;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #d9c8c0;border-radius:8px;background:#fff}
+textarea{font-size:1rem;line-height:1.5}
+button{background:var(--wine);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.hint{font-size:.9rem;opacity:.8}
+/* the sheet: A4 landscape, 4 x 2 panels */
+.sheet{width:297mm;height:210mm;margin:12px auto;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;position:relative;box-shadow:0 2px 12px #0003}
+.cell{border:.2mm dotted #bbb;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:7mm;text-align:center;position:relative}
+.cell.flip{transform:rotate(180deg)}
+.cell .inner{width:100%;display:flex;flex-direction:column;align-items:center;gap:4mm}
+.cell .emoji{font-size:34pt;line-height:1}
+.cell .body{line-height:1.55;white-space:pre-line}
+.cell.cover{background:linear-gradient(#fbeee8,#fff)}
+.cell.cover .title{font-size:21pt;font-weight:800;color:var(--wine);line-height:1.35}
+.cell.back .msg{font-size:16pt;font-weight:700;color:var(--wine)}
+.cell img.logo{max-width:30mm;max-height:24mm;object-fit:contain}
+.cell .pub{font-size:10pt;color:var(--ink);opacity:.8}
+.cell .num{position:absolute;bottom:3mm;font-size:9pt;opacity:.45}
+.cut{position:absolute;left:25%;width:50%;top:50%;border-top:.5mm solid #000;z-index:2}
+.cut::after{content:"\2702 cut";position:absolute;left:-1mm;top:-4mm;font-size:8pt;background:#fff;padding:0 1mm}
+.sheet.big .body{font-size:19pt}.sheet.mid .body{font-size:15pt}.sheet.small .body{font-size:12.5pt}
+.sheet[dir=rtl],.sheet[dir=rtl] *{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic","DejaVu Sans",sans-serif}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff}.noprint{display:none!important}
+  .sheet{margin:0;box-shadow:none;width:297mm;height:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cell{border:none}
+}
+@media(max-width:1000px){.sheet{transform-origin:top center;transform:scale(.38);margin-bottom:-120mm}}
+@media print and (max-width:1000px){.sheet{transform:none;margin-bottom:0}}
