@@ -1,11 +1,11 @@
-# Hikaya (حكاية)
+# A7kili (أحكيلي)
 
 Free, offline-first app that lets teachers and parents anywhere create short illustrated
 educational stories and printable foldable mini-books in any language, then share them as PDF.
 
 ## Why
 Teachers in low-connectivity, low-budget regions lack ready, culturally relevant reading material
-in their own language. Hikaya turns a topic + age + language into a story, activity page and
+in their own language. A7kili turns a topic + age + language into a story, activity page and
 foldable booklet that prints on a normal A4 printer.
 
 ## MVP scope (v0.1)
