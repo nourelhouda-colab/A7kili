@@ -3,64 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A7kili - foldable story booklets</title>
+<title>A7kili - story booklets from one sheet of paper</title>
+<meta name="description" content="Make a short illustrated story and print it as a foldable 8-page booklet from a single A4 sheet.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="noprint">
-  <h1>A7kili <span lang="ar" dir="rtl">أحكيلي</span></h1>
-  <p>Make a short illustrated story and print it as an 8-page booklet from <b>one A4 sheet</b>. Free, works offline.</p>
-</header>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="word">A7kili</span><span class="ar" lang="ar" dir="rtl">أحكيلي</span></div>
+    <p class="tag">Story booklets from one sheet of paper. Free, and works without internet.</p>
+  </header>
 
-<main class="noprint">
-  <section class="panel-form">
-    <h2>1. Choose</h2>
-    <label>Language
-      <select id="lang"><option value="ar">العربية</option><option value="fr">Français</option></select>
-    </label>
-    <label>Topic
-      <select id="topic">
-        <option value="honesty">Honesty</option>
-        <option value="sharing">Sharing</option>
-        <option value="nature">Protecting nature</option>
-      </select>
-    </label>
-    <label>Child's first name
-      <input id="name" value="" placeholder="e.g. Amine / أمين">
-    </label>
-    <label>The child is
-      <select id="gender"><option value="m">a boy</option><option value="f">a girl</option></select>
-    </label>
-    <label>Age group
-      <select id="age"><option value="big">5-7 (large text)</option><option value="mid" selected>8-10</option><option value="small">11-12 (more text)</option></select>
-    </label>
-    <button id="gen">Create story</button>
+  <main class="layout">
+    <form class="bench" onsubmit="return false">
+      <fieldset>
+        <legend>What is the story about?</legend>
+        <div class="topics">
+          <label class="topic"><input type="radio" name="topic" value="honesty" checked><span><i>🤝</i>Honesty</span></label>
+          <label class="topic"><input type="radio" name="topic" value="sharing"><span><i>🎂</i>Sharing</span></label>
+          <label class="topic"><input type="radio" name="topic" value="nature"><span><i>🌲</i>Nature</span></label>
+        </div>
+      </fieldset>
 
-    <h2>2. Edit</h2>
-    <p class="hint">8 blocks separated by a blank line: title, 6 story pages, final message. Put an emoji alone on the first line of a block to use it as the picture.</p>
-    <textarea id="text" rows="18"></textarea>
+      <fieldset>
+        <legend>Language</legend>
+        <div class="seg">
+          <label><input type="radio" name="lang" value="ar" checked><span lang="ar">العربية</span></label>
+          <label><input type="radio" name="lang" value="fr"><span>Français</span></label>
+        </div>
+      </fieldset>
 
-    <h2>3. Make it yours</h2>
-    <label>Publisher name
-      <input id="pub" placeholder="e.g. Sammani's Cultural Hub">
-    </label>
-    <label>Logo (optional)
-      <input id="logo" type="file" accept="image/*">
-    </label>
+      <fieldset>
+        <legend>Who is the hero?</legend>
+        <input id="name" class="text" autocomplete="off" placeholder="Child's first name">
+        <div class="seg">
+          <label><input type="radio" name="gender" value="m" checked><span>Boy</span></label>
+          <label><input type="radio" name="gender" value="f"><span>Girl</span></label>
+        </div>
+      </fieldset>
 
-    <h2>4. Print</h2>
-    <button id="print">Print / Save as PDF</button>
-    <ol class="hint">
-      <li>In the print window choose <b>A4</b>, <b>Landscape</b>, margins <b>None</b>, and turn on <b>Background graphics</b>.</li>
-      <li>Print on one side of the sheet.</li>
-      <li>Fold in half lengthwise, then again, then again (hamburger fold) so the cover is on the outside.</li>
-      <li>Unfold once. Cut only along the solid line in the middle of the sheet. Refold and fan out the pages.</li>
-    </ol>
-  </section>
-  <section><h2>Preview</h2><div id="preview-note" class="hint">Top row is upside down on purpose, so the pages are right way up after folding.</div></section>
-</main>
+      <fieldset>
+        <legend>Reader's age</legend>
+        <div class="seg three">
+          <label><input type="radio" name="age" value="big"><span>5-7<small>big text</small></span></label>
+          <label><input type="radio" name="age" value="mid" checked><span>8-10<small>medium</small></span></label>
+          <label><input type="radio" name="age" value="small"><span>11-12<small>more text</small></span></label>
+        </div>
+      </fieldset>
 
-<div id="sheet" class="sheet"></div>
+      <details>
+        <summary>Edit the words</summary>
+        <p class="hint">Eight blocks, each separated by a blank line: title, six story pages, closing message. Put one emoji alone on the first line of a page to use it as its picture.</p>
+        <textarea id="text" rows="16" spellcheck="false"></textarea>
+        <button type="button" id="gen" class="ghost">Restore the original story</button>
+      </details>
+
+      <details>
+        <summary>Add your name and logo</summary>
+        <input id="pub" class="text" placeholder="Publisher name, for example your school or workshop">
+        <label class="file">Logo image<input id="logo" type="file" accept="image/*"></label>
+      </details>
+    </form>
+
+    <section class="stage" aria-label="Booklet preview">
+      <div class="desk" id="desk"><div class="sheet-wrap" id="wrap"><div id="sheet" class="sheet"></div></div></div>
+      <p class="note">The top row is upside down on purpose. After folding, every page is the right way up.</p>
+      <div class="actions">
+        <button type="button" id="print" class="primary">Print booklet</button>
+        <span class="hint">Choose A4, Landscape, margins None, Background graphics on.</span>
+      </div>
+      <details class="fold">
+        <summary>How to fold it</summary>
+        <ol>
+          <li>Print on one side of the sheet.</li>
+          <li>Fold it in half, then in half again, then once more, so the cover is outside.</li>
+          <li>Unfold once. Cut only along the solid line in the middle.</li>
+          <li>Refold, push the ends together and fan out the pages.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

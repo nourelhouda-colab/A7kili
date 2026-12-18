@@ -133,15 +133,17 @@ Protégeons la nature, c’est notre grande maison.`
   }
 };
 const $ = id => document.getElementById(id);
+const V = n => document.querySelector('input[name='+n+']:checked').value;
 let logoURL = '';
 
-function fill(tpl, name, g) {
-  const nm = name.trim() || (g === 'f' ? 'Nour' : 'Amine');
+function fill(tpl, name, g, lang) {
+  const d = lang === 'ar' ? {f:'نور', m:'أمين'} : {f:'Nour', m:'Amine'};
+  const nm = name.trim() || d[g];
   return tpl.replaceAll('{name}', nm)
             .replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, m, f) => g === 'f' ? f : m);
 }
 function generate() {
-  $('text').value = fill(STORIES[$('lang').value][$('topic').value], $('name').value, $('gender').value);
+  $('text').value = fill(STORIES[V('lang')][V('topic')], $('name').value, V('gender'), V('lang'));
   render();
 }
 const EMOJI_RE = /^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)\n/u;
@@ -169,20 +171,32 @@ function render() {
   // one-sheet fold: top row (upside down) = 5,4,3,2 ; bottom row = 6,7,8,1
   const layout = [[5,1],[4,1],[3,1],[2,1],[6,0],[7,0],[8,0],[1,0]];
   const sheet = $('sheet');
-  sheet.className = 'sheet ' + $('age').value;
-  sheet.dir = $('lang').value === 'ar' ? 'rtl' : 'ltr';
+  sheet.className = 'sheet ' + V('age');
+  sheet.dir = V('lang') === 'ar' ? 'rtl' : 'ltr';
   sheet.innerHTML = '';
   layout.forEach(([p, flip]) => sheet.appendChild(cell(pages[p][0], pages[p][1], flip, p)));
   sheet.insertAdjacentHTML('beforeend', '<div class="cut"></div>');
+  if (typeof fit === 'function') fit();
 }
 $('gen').onclick = generate;
-['text','pub','age'].forEach(id => $(id).addEventListener('input', render));
-['lang','topic','gender'].forEach(id => $(id).addEventListener('change', generate));
-$('name').addEventListener('change', generate);
+$('text').addEventListener('input', render);
+$('pub').addEventListener('input', render);
+document.querySelectorAll('input[name=age]').forEach(e => e.addEventListener('change', render));
+document.querySelectorAll('input[name=lang],input[name=topic],input[name=gender]').forEach(e => e.addEventListener('change', generate));
+$('name').addEventListener('input', generate);
 $('logo').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader(); r.onload = () => { logoURL = r.result; render(); }; r.readAsDataURL(f);
 };
 $('print').onclick = () => window.print();
-generate();
+function fit() {
+  const wrap = $('wrap'), sheet = $('sheet');
+  const k = Math.min(1, wrap.clientWidth / sheet.offsetWidth);
+  sheet.style.transform = 'scale(' + k + ')';
+  wrap.style.height = (sheet.offsetHeight * k) + 'px';
+}
+window.addEventListener('resize', fit);
+window.addEventListener('beforeprint', () => { $('sheet').style.transform = 'none'; });
+window.addEventListener('afterprint', fit);
+generate(); fit();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
