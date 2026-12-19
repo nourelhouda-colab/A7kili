@@ -1,0 +1,17 @@
+{
+  "name": "A7kili - story booklets",
+  "short_name": "A7kili",
+  "description": "Make a short illustrated story and print it as a foldable 8-page booklet from one A4 sheet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8f0f2",
+  "theme_color": "#1f2a44",
+  "lang": "en",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

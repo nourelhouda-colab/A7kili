@@ -6,8 +6,12 @@
 <title>A7kili - story booklets from one sheet of paper</title>
 <meta name="description" content="Make a short illustrated story and print it as a foldable 8-page booklet from a single A4 sheet.">
 <meta name="theme-color" content="#1f2a44">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A7kili">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +19,12 @@
   <header class="top">
     <div class="brand"><span class="word">A7kili</span><span class="ar" lang="ar" dir="rtl">أحكيلي</span></div>
     <p class="tag">Story booklets from one sheet of paper. Free, and works without internet.</p>
+    <div class="top-actions">
+      <button type="button" id="install" class="chip" hidden>Install app</button>
+      <button type="button" id="share" class="chip">Share</button>
+    </div>
   </header>
+  <p id="ioshint" class="ios" hidden>To install on iPhone: tap the Share icon in Safari, then <b>Add to Home Screen</b>.</p>
 
   <main class="layout">
     <form class="bench" onsubmit="return false">
@@ -25,6 +34,8 @@
           <label class="topic"><input type="radio" name="topic" value="honesty" checked><span><i>🤝</i>Honesty</span></label>
           <label class="topic"><input type="radio" name="topic" value="sharing"><span><i>🎂</i>Sharing</span></label>
           <label class="topic"><input type="radio" name="topic" value="nature"><span><i>🌲</i>Nature</span></label>
+          <label class="topic"><input type="radio" name="topic" value="perseverance"><span><i>🚲</i>Never give up</span></label>
+          <label class="topic"><input type="radio" name="topic" value="hygiene"><span><i>🧼</i>Clean hands</span></label>
         </div>
       </fieldset>
 
@@ -33,6 +44,7 @@
         <div class="seg">
           <label><input type="radio" name="lang" value="ar" checked><span lang="ar">العربية</span></label>
           <label><input type="radio" name="lang" value="fr"><span>Français</span></label>
+          <label><input type="radio" name="lang" value="en"><span>English</span></label>
         </div>
       </fieldset>
 

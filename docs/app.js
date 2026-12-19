@@ -132,12 +132,205 @@ Les oiseaux se remirent à chanter, et tout le monde était content de la forêt
 Protégeons la nature, c’est notre grande maison.`
   }
 };
+
+STORIES.en = {
+  honesty: `{name} and the Wallet
+
+🌳
+{name} loved playing in the park near home.
+
+👛
+One day, {name} found a small wallet on the ground.
+
+🔍
+{He|She} opened it and saw lots of money and a card with the owner's name.
+
+🤔
+{name} thought for a moment and said, "This is not mine. The owner must be sad."
+
+🏃
+{He|She} ran to {his|her} mum, and together they took the wallet back.
+
+😊
+The man smiled and thanked {name}. {name} felt proud to be honest.
+
+Honesty makes the heart happy.`,
+  sharing: `{name} Shares the Cake
+
+🎂
+{name}'s mum bought a beautiful chocolate cake.
+
+😋
+{name} wanted to eat it all alone.
+
+🚶
+On the way, {he|she} saw a friend looking at the cake sadly.
+
+💭
+{name} remembered that sharing makes everyone happy.
+
+🔪
+{He|She} cut the cake into small pieces and gave one to {his|her} friend.
+
+😄
+The two friends laughed together, and the cake tasted even better.
+
+When we share, joy grows.`,
+  nature: `{name} Protects the Forest
+
+🚌
+{name} went on a school trip to the forest.
+
+🌲
+The trees were green and the birds were singing.
+
+🥤
+{name} saw bags and bottles thrown on the grass.
+
+📣
+{He|She} said to {his|her} friends, "Let's clean up together!"
+
+🗑️
+The children picked up the rubbish and put it in the bin.
+
+🐦
+The birds began to sing again, and everyone loved the clean forest.
+
+We protect nature because it is our big home.`,
+  perseverance: `{name} and the Bike
+
+🚲
+{name} wanted to learn to ride a bike.
+
+😢
+The first time, {he|she} fell and felt very sad.
+
+💪
+{His|Her} dad said, "Trying again is the secret of success."
+
+🔁
+{name} practised every day and never gave up.
+
+🌟
+One sunny day, {he|she} rode all alone without falling.
+
+🎉
+Everyone clapped, and {name} learned that patience works wonders.
+
+With patience, we succeed.`,
+  hygiene: `{name} Washes Hands
+
+🏫
+{name} came home from school feeling hungry.
+
+🍎
+{He|She} wanted to eat an apple right away.
+
+✋
+But {his|her} mum said, "Wash your hands first!"
+
+🧼
+{name} went to the sink and washed {his|her} hands with soap and water.
+
+🦠
+{He|She} remembered that soap chases away tiny germs.
+
+😋
+Then {he|she} ate the apple happily.
+
+Being clean keeps us healthy.`
+};
+STORIES.ar.perseverance = `{name} والدرّاجة
+
+🚲
+{أراد|أرادت} {name} أن {يتعلّم|تتعلّم} ركوب الدرّاجة.
+
+😢
+{سقط|سقطت} {name} في المرة الأولى، و{حزن|حزنت} كثيراً.
+
+💪
+لكنّ {أباه|أباها} قال: «المحاولة من جديد هي سرّ النجاح».
+
+🔁
+{حاول|حاولت} {name} مرة ثانية وثالثة، و{استمر|استمرت} في التدريب كل يوم.
+
+🌟
+وفي يوم جميل، {ركب|ركبت} الدرّاجة {وحده|وحدها} دون أن {يسقط|تسقط}.
+
+🎉
+فرح الجميع، و{عرف|عرفت} {name} أن الصبر يصنع المستحيل.
+
+من جدّ وجد.`;
+STORIES.ar.hygiene = `{name} ويدان نظيفتان
+
+🏫
+{عاد|عادت} {name} من المدرسة {جائعاً|جائعة}.
+
+🍎
+و{أراد|أرادت} أن {يأكل|تأكل} تفاحة في الحال.
+
+✋
+لكنّ أمّ {name} قالت: «{اغسل|اغسلي} يديك أولاً!»
+
+🧼
+{ذهب|ذهبت} {name} إلى الحوض و{غسل|غسلت} {يديه|يديها} بالماء والصابون.
+
+🦠
+{تذكّر|تذكّرت} أن الصابون يُبعد الجراثيم الصغيرة.
+
+😋
+ثم {أكل|أكلت} التفاحة بسعادة.
+
+النظافة تحمينا من المرض.`;
+STORIES.fr.perseverance = `{name} et le vélo
+
+🚲
+{name} voulait apprendre à faire du vélo.
+
+😢
+La première fois, {il|elle} tomba et fut très {triste|triste}.
+
+💪
+Son papa lui dit : « Essayer encore est le secret de la réussite. »
+
+🔁
+{name} réessaya chaque jour, sans jamais abandonner.
+
+🌟
+Un beau jour, {il|elle} roula {tout seul|toute seule} sans tomber.
+
+🎉
+Tout le monde applaudit, et {name} comprit que la patience fait des miracles.
+
+Avec de la patience, on réussit.`;
+STORIES.fr.hygiene = `{name} se lave les mains
+
+🏫
+{name} rentra de l’école, {affamé|affamée}.
+
+🍎
+{Il|Elle} voulut manger une pomme tout de suite.
+
+✋
+Mais sa maman dit : « Lave-toi d’abord les mains ! »
+
+🧼
+{name} alla au lavabo et se lava les mains avec de l’eau et du savon.
+
+🦠
+{Il|Elle} se souvint que le savon chasse les petits microbes.
+
+😋
+Ensuite, {il|elle} mangea sa pomme avec plaisir.
+
+La propreté nous protège des maladies.`;
+
 const $ = id => document.getElementById(id);
 const V = n => document.querySelector('input[name='+n+']:checked').value;
 let logoURL = '';
 
 function fill(tpl, name, g, lang) {
-  const d = lang === 'ar' ? {f:'نور', m:'أمين'} : {f:'Nour', m:'Amine'};
+  const d = lang === 'ar' ? {f:'نور', m:'أمين'} : {f:'Nour', m:'Amine'}; // fr + en
   const nm = name.trim() || d[g];
   return tpl.replaceAll('{name}', nm)
             .replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, m, f) => g === 'f' ? f : m);
@@ -198,5 +391,15 @@ function fit() {
 window.addEventListener('resize', fit);
 window.addEventListener('beforeprint', () => { $('sheet').style.transform = 'none'; });
 window.addEventListener('afterprint', fit);
+let deferred = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').hidden = false; });
+window.addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('install').hidden = true; };
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('ioshint').hidden = false;
+$('share').onclick = async () => {
+  const data = { title: 'A7kili', text: 'Make a story booklet from one sheet of paper', url: location.href };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; } } catch (e) {}
+};
 generate(); fit();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
